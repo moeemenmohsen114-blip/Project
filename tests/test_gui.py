@@ -5,6 +5,7 @@ If this computer has no screen (or Python was installed without Tkinter), the te
 """
 import os
 import tempfile
+import tkinter as tk
 import unittest
 from datetime import date
 from unittest.mock import patch
@@ -15,7 +16,7 @@ try:
     _root = tk.Tk()
     _root.destroy()
     import gui
-except Exception:  # no Tkinter or no display
+except (ImportError, tk.TclError):
     gui = None
 
 from budget import ALL_SPENDING, BudgetTracker

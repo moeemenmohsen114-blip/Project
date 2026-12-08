@@ -7,8 +7,8 @@ from decimal import ROUND_DOWN, Decimal
 
 from money import format_egp
 
-WARNING_AT = Decimal("80")  # percent
-ALERT_AT = Decimal("100")  # percent
+WARNING_AT = Decimal(80)  # percent
+ALERT_AT = Decimal(100)  # percent
 
 OK = "OK"
 WARNING = "WARNING"

@@ -121,20 +121,23 @@ with tab_tx:
         category = st.selectbox("Category", tracker.categories)
         when = st.date_input("Date", value=date.today())
         note = st.text_input("Note (optional)")
-        if st.form_submit_button("Add expense"):
-            if run(lambda: tracker.add_expense(amount, category, when, note), "Expense added."):
-                st.session_state.month = when.strftime("%Y-%m")
-                st.rerun()
+        if st.form_submit_button("Add expense") and run(lambda: tracker.add_expense(amount, category, when, note),
+        "Expense added.",):
+          
+          st.session_state.month = when.strftime("%Y-%m")
+          st.rerun()
+        
+            
 
     with income_col.form("add_income", clear_on_submit=True):
         st.markdown("**+ Add income**")
         amount_in = st.text_input("Amount (EGP)", key="income_amount")
         when_in = st.date_input("Date", value=date.today(), key="income_date")
         note_in = st.text_input("Note (optional)", key="income_note")
-        if st.form_submit_button("Add income"):
-            if run(lambda: tracker.add_income(amount_in, when_in, note_in), "Income added."):
-                st.session_state.month = when_in.strftime("%Y-%m")
-                st.rerun()
+        if st.form_submit_button("Add income") and run(lambda: tracker.add_income(amount_in, when_in, note_in),
+        "Income added.",):
+           st.session_state.month = when_in.strftime("%Y-%m")
+           st.rerun()
 
     st.markdown("### Transactions this month")
     transactions = tracker.list_transactions(month)
@@ -179,12 +182,14 @@ with tab_tx:
             save_col, delete_col = st.columns(2)
             do_save = save_col.form_submit_button("Save changes")
             do_delete = delete_col.form_submit_button("Delete")
-        if do_save:
-            if run(
-                lambda: tracker.edit(chosen_id, amount=new_amount, category=new_category, on_date=new_date, note=new_note),
-                "Transaction updated.",
-            ):
-                st.rerun()
+        if do_save and run(lambda: tracker.edit(
+              chosen_id,
+        amount=new_amount,
+        category=new_category,
+        on_date=new_date,
+        note=new_note,),
+        "Transaction updated.",):
+          st.rerun()
         if do_delete:
             tracker.delete(chosen_id)
             st.session_state.flash = "Transaction deleted."
