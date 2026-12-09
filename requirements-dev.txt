@@ -1,1 +1,5 @@
 coverage>=7.0
+pytest
+pytest-cov
+pytest-bdd
+ruff
