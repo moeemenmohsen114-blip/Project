@@ -15,7 +15,7 @@ try:
     _root = tk.Tk()
     _root.destroy()
     import gui
-except Exception:  # no Tkinter or no display
+except (ImportError, RuntimeError, OSError):
     gui = None
 
 from budget import ALL_SPENDING, BudgetTracker
